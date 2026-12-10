@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Bear-y Sorry! 🧸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff3ec;
+    color: #704d3d;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.card {
+    background: #fffaf5;
+    border: 3px solid #f1d9c9;
+    border-radius: 30px;
+    max-width: 480px;
+    width: 100%;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px #a77d6420;
+}
+
+.tag {
+    display: inline-block;
+    background: #fce5e3;
+    color: #a66c69;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.bear {
+    font-size: 100px;
+    margin: 22px 0 12px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-8px); }
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 43px);
+    color: #a66e58;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #876a5c;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 21px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 7px;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.primary {
+    background: #d99491;
+    color: white;
+}
+
+.secondary {
+    background: #f4e5d9;
+    color: #8a6551;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+.message {
+    background: #fff0e9;
+    border-radius: 22px;
+    padding: 20px;
+    margin-top: 22px;
+    animation: show .35s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes show {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #b18b79;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: float 4s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="tag">OFFICIAL BEAR-Y APOLOGY NOTICE</div>
+
+    <div class="bear">🧸</div>
+
+    <h1>I'm Bear-y Sorry!</h1>
+
+    <p>
+        Baachuuuu! 🧸
+        <br>
+        Itna bhaav mat khaaooo 😭
+    </p>
+
+    <div class="buttons">
+        <button class="primary" onclick="showMessage()">
+            Okay, what's this? 👀
+        </button>
+    </div>
+
+    <div id="sorry" class="message hidden">
+        <div style="font-size:45px;">🐻</div>
+        <p>
+            Achha baba, sorryyy!
+            <br>
+            Ab gussa khatam karo.
+            <br>
+            Aur kitna bhaav khaoge? 😭
+        </p>
+
+        <div class="buttons">
+            <button class="primary" onclick="forgive()">
+                Theek hai, maan gaye
+            </button>
+
+            <button class="secondary" onclick="more()">
+                Soch ke bataenge 😌
+            </button>
+        </div>
+    </div>
+
+    <div id="answer" class="message hidden"></div>
+
+    <div class="footer">
+        Prepared by the Department of Cute Apologies 🧸
+    </div>
+
+</div>
+
+<script>
+
+function showMessage() {
+    document.getElementById("sorry").classList.remove("hidden");
+    document.getElementById("sorry").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function forgive() {
+    let answer = document.getElementById("answer");
+
+    answer.innerHTML = `
+        <div style="font-size:55px;">🐻💗</div>
+        <h2>FINALLYYYY!</h2>
+        <p>
+            Itni der laga di maan-ne mein 😭
+            <br>
+            Chalo, matter resolved.
+            <br>
+            Ab nautanki band. Hehe.
+        </p>
+    `;
+
+    answer.classList.remove("hidden");
+    answer.scrollIntoView({behavior: "smooth", block: "center"});
+    hearts();
+}
+
+function more() {
+    let answer = document.getElementById("answer");
+
+    answer.innerHTML = `
+        <div style="font-size:55px;">🧸</div>
+        <p>
+            Excuse me??? 😭
+            <br>
+            Apology submitted successfully.
+            <br>
+            Please process it at your earliest convenience.
+        </p>
+    `;
+
+    answer.classList.remove("hidden");
+    answer.scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function hearts() {
+    let symbols = ["🤎", "💗", "💕", "🧸"];
+
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
